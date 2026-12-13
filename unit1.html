@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals & Programming: Unit I In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit I</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: HISTORY, CHARACTERISTICS & LIMITATIONS OF COMPUTERS */
+add('Unit I','1. History, Five Generations, Characteristics & Limitations of Computers',
+'<h2>1. Definition &amp; Evolution (History of Computers)</h2>' +
+'<p>A <b>Computer</b> is an electronic, programmable data-processing device that accepts raw data as <b>Input</b>, processes it according to stored instructions, stores results in <b>Memory</b>, and produces meaningful information as <b>Output</b> (<b>IPO Cycle</b>).</p>' +
+'<ul>' +
+'<li><b>Early Mechanical Milestones:</b> <i>Abacus</i> (~3000 BC, first counting frame), <i>Napier\'s Bones</i> (1617), <i>Pascaline</i> (Blaise Pascal, 1642), <i>Charles Babbage\'s Difference Engine (1822) &amp; Analytical Engine (1837)</i> (Father of the Computer—introduced ALU, Control, Memory, and I/O concepts), <i>Ada Lovelace</i> (First Programmer), and <i>Herman Hollerith\'s Punched-Card Tabulator</i> (1890).</li>' +
+'</ul>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="20" width="136" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="82" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c0392b">1st Gen (1940–56)</text>' +
+'<text x="82" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Vacuum Tubes</text>' +
+'<text x="82" y="96" text-anchor="middle" font-size="9.5" fill="#333">Machine Language</text>' +
+'<text x="82" y="114" text-anchor="middle" font-size="9.5" fill="#333">Room-sized, huge heat</text>' +
+'<text x="82" y="145" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">ENIAC, UNIVAC-I</text>' +
+'<rect x="160" y="20" width="136" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="228" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2nd Gen (1956–63)</text>' +
+'<text x="228" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Transistors</text>' +
+'<text x="228" y="96" text-anchor="middle" font-size="9.5" fill="#333">Assembly, FORTRAN,</text>' +
+'<text x="228" y="114" text-anchor="middle" font-size="9.5" fill="#333">COBOL, Magnetic Core</text>' +
+'<text x="228" y="145" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">IBM 1401, IBM 7090</text>' +
+'<rect x="306" y="20" width="136" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="374" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3rd Gen (1964–71)</text>' +
+'<text x="374" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Integrated Circuits</text>' +
+'<text x="374" y="96" text-anchor="middle" font-size="9.5" fill="#333">ICs (SSI/MSI), OS,</text>' +
+'<text x="374" y="114" text-anchor="middle" font-size="9.5" fill="#333">Keyboard &amp; Monitor</text>' +
+'<text x="374" y="145" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">IBM System/360</text>' +
+'<rect x="452" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="520" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">4th Gen (1971–Now)</text>' +
+'<text x="520" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Microprocessors</text>' +
+'<text x="520" y="96" text-anchor="middle" font-size="9.5" fill="#333">VLSI, PCs, GUI,</text>' +
+'<text x="520" y="114" text-anchor="middle" font-size="9.5" fill="#333">C, C++, Java, Python</text>' +
+'<text x="520" y="145" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Intel 4004, Core i9</text>' +
+'<rect x="598" y="20" width="138" height="175" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="667" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">5th Gen (Present+)</text>' +
+'<text x="667" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">ULSI &amp; AI</text>' +
+'<text x="667" y="96" text-anchor="middle" font-size="9.5" fill="#333">Parallel Processing,</text>' +
+'<text x="667" y="114" text-anchor="middle" font-size="9.5" fill="#333">Neural Nets, NLP,</text>' +
+'<text x="667" y="130" text-anchor="middle" font-size="9.5" fill="#333">Quantum &amp; Robotics</text>' +
+'<text x="667" y="155" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">AI Supercomputers</text>' +
+'</svg>' +
+'<figcaption>Figure 1.1: The Five Generations of Electronic Computers showing Core Switching Technology, Software, and Examples.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Key Characteristics vs. Limitations of Computers</h2>' +
+pc(
+  ['<b>Speed:</b> Executes billions of instructions per second (measured in GHz, MIPS, or FLOPS).',
+   '<b>Accuracy:</b> Performs error-free calculations consistently; errors occur only from flawed human logic or bad input (<b>GIGO — Garbage In, Garbage Out</b>).',
+   '<b>Diligence:</b> Never suffers from fatigue, boredom, or loss of concentration across millions of repetitive loops.',
+   '<b>Versatility &amp; Automation:</b> Switches instantaneously between accounting, graphics, simulation, and networking once programmed.',
+   '<b>High Storage Capacity:</b> Stores terabytes of structured and multimedia data with millisecond retrieval.'],
+  ['<b>Zero IQ (No Independent Intelligence):</b> Cannot think, reason, or make decisions outside explicit instructions written by programmers.',
+   '<b>No Common Sense or Heuristic Intuition:</b> Strictly follows literal rules—cannot self-correct ambiguous real-world context.',
+   '<b>Lack of Emotion &amp; Empathy:</b> Incapable of human judgment, ethical intuition, or emotional awareness.',
+   '<b>Total Power &amp; Maintenance Dependency:</b> Requires continuous electrical supply, cooling, and security updates.']
+)
+);
+
+/* TOPIC 2: HARDWARE / ANATOMY OF A COMPUTER */
+add('Unit I','2. Hardware & Anatomy of a Computer (CPU, Memory, Storage & I/O Devices)',
+'<h2>1. Von Neumann Architecture &amp; Functional Block Diagram</h2>' +
+'<p>Every modern digital computer follows the <b>Von Neumann Stored-Program Architecture</b>, consisting of four interconnected hardware subsystems linked via system buses (Data Bus, Address Bus, Control Bus):</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 245" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="75" width="145" height="90" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="90" y="105" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">INPUT UNIT</text>' +
+'<text x="90" y="126" text-anchor="middle" font-size="9.5" fill="#222">Keyboard, Mouse,</text>' +
+'<text x="90" y="142" text-anchor="middle" font-size="9.5" fill="#222">Scanner, Mic, Cam</text>' +
+'<line x1="163" y1="120" x2="215" y2="120" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="215,115 225,120 215,125" fill="#2f8d46"/>' +
+'<rect x="225" y="16" width="300" height="212" rx="10" fill="#fff8e6" stroke="#d9822b" stroke-width="2.2"/>' +
+'<text x="375" y="38" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">CENTRAL PROCESSING UNIT (CPU)</text>' +
+'<rect x="242" y="48" width="126" height="62" rx="6" fill="#fff" stroke="#d9822b" stroke-width="1.6"/>' +
+'<text x="305" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Control Unit (CU)</text>' +
+'<text x="305" y="88" text-anchor="middle" font-size="9" fill="#444">Fetch-Decode-Execute</text>' +
+'<text x="305" y="101" text-anchor="middle" font-size="9" fill="#444">&amp; Timing Signals</text>' +
+'<rect x="382" y="48" width="126" height="62" rx="6" fill="#fff" stroke="#d9822b" stroke-width="1.6"/>' +
+'<text x="445" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">ALU + Registers</text>' +
+'<text x="445" y="88" text-anchor="middle" font-size="9" fill="#444">+ &minus; * / &amp; &lt; &gt; ==</text>' +
+'<text x="445" y="101" text-anchor="middle" font-size="9" fill="#444">PC, IR, ACC, MAR</text>' +
+'<rect x="242" y="122" width="266" height="44" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.6"/>' +
+'<text x="375" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Primary Memory (RAM, ROM &amp; Cache)</text>' +
+'<text x="375" y="157" text-anchor="middle" font-size="9" fill="#333">Fast volatile workspace (RAM) + BIOS firmware (ROM)</text>' +
+'<rect x="242" y="174" width="266" height="44" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.6"/>' +
+'<text x="375" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Secondary Storage (Non-Volatile)</text>' +
+'<text x="375" y="209" text-anchor="middle" font-size="9" fill="#333">NVMe SSD, Hard Disk (HDD), Optical Disc, USB Flash</text>' +
+'<line x1="525" y1="120" x2="577" y2="120" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="577,115 587,120 577,125" fill="#2f8d46"/>' +
+'<rect x="587" y="75" width="145" height="90" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="659" y="105" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">OUTPUT UNIT</text>' +
+'<text x="659" y="126" text-anchor="middle" font-size="9.5" fill="#222">Monitor, Printer,</text>' +
+'<text x="659" y="142" text-anchor="middle" font-size="9.5" fill="#222">Speakers, Projector</text>' +
+'</svg>' +
+'<figcaption>Figure 1.2: Computer Hardware Anatomy showing Input Unit, CPU (CU, ALU, Registers), Primary Memory, Secondary Storage, and Output Unit.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Detailed Anatomy Components</h2>' +
+'<ul>' +
+'<li><b>Central Processing Unit (CPU — "Brain of the Computer"):</b>' +
+'<ul>' +
+'<li><b>Arithmetic Logic Unit (ALU):</b> Executes arithmetic operations (<code>+, &minus;, *, /</code>) and logical comparisons (<code>&lt;, &gt;, ==, AND, OR, NOT</code>).</li>' +
+'<li><b>Control Unit (CU):</b> Directs all hardware operations via the <b>Instruction Cycle (Fetch &rarr; Decode &rarr; Execute &rarr; Store)</b> without processing data itself.</li>' +
+'<li><b>CPU Registers:</b> Ultra-fast on-chip storage cells holding active instructions and operands (e.g., <i>Program Counter (PC)</i>, <i>Instruction Register (IR)</i>, <i>Accumulator (ACC)</i>).</li>' +
+'</ul>' +
+'</li>' +
+'<li><b>Primary Memory vs. Secondary Storage:</b>' +
+'<ul>' +
+'<li><b>Cache Memory (L1/L2/L3):</b> High-speed SRAM bridging the speed gap between CPU and RAM.</li>' +
+'<li><b>RAM (Random Access Memory):</b> <b>Volatile</b> read/write main memory holding active OS and running programs; erased when power turns off.</li>' +
+'<li><b>ROM (Read-Only Memory):</b> <b>Non-volatile</b> memory storing permanent boot firmware (BIOS/UEFI).</li>' +
+'<li><b>Secondary Storage Devices:</b> Non-volatile mass storage—<b>SSDs</b> (flash memory, zero moving parts, ultra-fast), <b>HDDs</b> (spinning magnetic platters), <b>Optical Discs</b> (CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB), and <b>USB Flash Drives / Memory Cards</b>.</li>' +
+'</ul>' +
+'</li>' +
+'<li><b>Input &amp; Output Devices:</b> <b>Input</b> converts human actions/signals into binary (Keyboard, Mouse, Scanner, MICR, OMR, OCR, Barcode Reader, Microphone, Webcam). <b>Output</b> converts binary results into human-readable form—<i>Softcopy</i> (LED/OLED Monitors, Projectors, Speakers) and <i>Hardcopy</i> (Inkjet, Laser, and Thermal Printers, Plotters).</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Hierarchical memory speed-cost optimization:</b> Combining tiny ultra-fast Registers/Cache with gigabytes of RAM and terabytes of cheap SSD/HDD maximizes both speed and storage capacity.',
+   '<b>Modular peripheral expansion:</b> Standardized USB, HDMI, and PCIe interfaces let users swap input/output devices effortlessly.'],
+  ['<b>Von Neumann Bottleneck:</b> Sharing a single bus between instructions and data can limit CPU throughput when waiting on slower RAM.',
+   '<b>RAM volatility:</b> Unsaved work in primary RAM is lost immediately upon power interruption unless backed up to secondary storage.']
+)
+);
+
+/* TOPIC 3: TYPES OF COMPUTERS & SOFTWARE (SYSTEM VS APPLICATION) */
+add('Unit I','3. Types of Computers & Software (System vs. Application Software)',
+'<h2>1. Classification of Computers by Size, Speed &amp; Power</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Computer Type</th><th>Architecture &amp; Processing Power</th><th>Typical Real-World Applications</th></tr>' +
+'<tr><td><b>1. Microcomputer (PC)</b></td><td>Single-user system built around a single-chip microprocessor (Desktops, Laptops, Tablets, Smartphones). Moderate RAM (8–64 GB).</td><td>Home computing, office automation, web browsing, student programming, gaming.</td></tr>' +
+'<tr><td><b>2. Workstation</b></td><td>High-performance single-user desktop featuring server-grade multi-core CPUs, ECC RAM, and dedicated professional GPUs.</td><td>3-D CAD/CAM engineering, architectural rendering, video editing, scientific simulation.</td></tr>' +
+'<tr><td><b>3. Minicomputer (Midrange Server)</b></td><td>Multi-user system supporting 10 to 200+ simultaneous terminal/network users; bridges PCs and Mainframes.</td><td>Departmental database servers, college campus networks, industrial process control.</td></tr>' +
+'<tr><td><b>4. Mainframe Computer</b></td><td>Enterprise-scale, fault-tolerant powerhouse capable of processing millions of transactions per second (MIPS) for thousands of concurrent users with hot-swappable hardware.</td><td>Banking core transactions, railway/airline reservation systems (IRCTC), insurance &amp; census processing.</td></tr>' +
+'<tr><td><b>5. Supercomputer</b></td><td>Fastest, largest multi-thousand-node parallel computers measured in <b>PetaFLOPS / ExaFLOPS</b> (10<sup>18</sup> floating-point ops/sec). Examples: <i>Frontier, PARAM Siddhi-AI, Pratyush</i>.</td><td>Weather forecasting, climate modelling, nuclear simulation, drug discovery, astrophysics, AI training.</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Computer Software: System Software vs. Application Software</h2>' +
+'<p><b>Hardware</b> is the physical machinery, whereas <b>Software</b> is the collection of programs and instructions that tells hardware what to do. Software divides into two primary categories:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="340" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="190" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">1. System Software</text>' +
+'<text x="190" y="68" text-anchor="middle" font-size="10.5" fill="#222">Manages hardware &amp; provides platform for apps</text>' +
+'<text x="190" y="94" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">&bull; Operating Systems: Windows, Linux, macOS, Android</text>' +
+'<text x="190" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">&bull; Language Translators: Compilers, Interpreters</text>' +
+'<text x="190" y="134" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">&bull; Device Drivers &amp; Utilities (Antivirus, Disk Cleanup)</text>' +
+'<text x="190" y="160" text-anchor="middle" font-size="9.5" fill="#555">Runs automatically at boot; machine-dependent</text>' +
+'<rect x="390" y="20" width="340" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="560" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#b36b00">2. Application Software</text>' +
+'<text x="560" y="68" text-anchor="middle" font-size="10.5" fill="#222">Solves specific end-user tasks &amp; business needs</text>' +
+'<text x="560" y="94" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">&bull; General Purpose: MS Word, Excel, Chrome, VLC</text>' +
+'<text x="560" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">&bull; Domain Specific: Tally ERP, AutoCAD, Photoshop</text>' +
+'<text x="560" y="134" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">&bull; Custom / Bespoke: Hospital or College ERP</text>' +
+'<text x="560" y="160" text-anchor="middle" font-size="9.5" fill="#555">Launched on user demand; runs on top of OS</text>' +
+'</svg>' +
+'<figcaption>Figure 1.3: Layered Software Hierarchy contrasting System Software (OS, Drivers, Translators) with Application Software.</figcaption>' +
+'</figure>' +
+
+pc(
+  ['<b>Clean hardware-software abstraction:</b> Application developers write software without needing to know low-level hard-disk sector addresses or printer voltages—the OS and Device Drivers handle hardware automatically.',
+   '<b>Scalable computing tiers:</b> Organizations choose exact cost-to-performance tiers from inexpensive PCs up to exascale Supercomputers.'],
+  ['<b>System software dependency:</b> Application software cannot execute without an underlying Operating System.',
+   '<b>High cost &amp; power of Mainframes/Supercomputers:</b> Require dedicated data centers, liquid cooling, and specialized administrators.']
+)
+);
+
+/* TOPIC 4: PROGRAMMING LANGUAGES (1GL–5GL) & TRANSLATORS (INTERPRETERS & COMPILERS) */
+add('Unit I','4. Programming Languages (1GL–5GL) & Translators (Interpreters & Compilers)',
+'<h2>1. Five Generations of Programming Languages (1GL to 5GL)</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Generation</th><th>Language Type</th><th>Key Characteristics &amp; Examples</th></tr>' +
+'<tr><td><b>1GL (First Generation)</b></td><td><b>Machine Language</b></td><td>Written purely in binary strings (<code>0</code>s and <code>1</code>s). Directly understood by CPU with zero translation, but extremely error-prone and hardware-dependent.</td></tr>' +
+'<tr><td><b>2GL (Second Generation)</b></td><td><b>Assembly Language</b></td><td>Replaces binary opcodes with short symbolic <b>mnemonics</b> (<code>ADD, SUB, MOV, JMP</code>) and memory labels. Translated to machine code by an <b>Assembler</b>.</td></tr>' +
+'<tr><td><b>3GL (Third Generation)</b></td><td><b>High-Level Language (HLL)</b></td><td>English-like procedural &amp; object-oriented languages portable across hardware. Examples: <b>C, C++, Java, Python, FORTRAN, COBOL</b>.</td></tr>' +
+'<tr><td><b>4GL (Fourth Generation)</b></td><td><b>Non-Procedural / Very High-Level</b></td><td>Focuses on <i>what</i> result is wanted rather than <i>how</i> to loop step-by-step. Examples: <b>SQL</b> (<code>SELECT * FROM Students</code>), MATLAB, R, Report Generators.</td></tr>' +
+'<tr><td><b>5GL (Fifth Generation)</b></td><td><b>AI, Logic &amp; Constraint Languages</b></td><td>Solves problems using constraints, logical rules, and knowledge bases without procedural algorithms. Examples: <b>Prolog, OPS5, Mercury</b>.</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Features of a Good Programming Language</h2>' +
+'<ul>' +
+'<li><b>Simplicity &amp; Readability:</b> Clean, intuitive syntax that is easy to learn, read, and maintain.</li>' +
+'<li><b>Portability (Platform Independence):</b> Programs run across different OS/CPU architectures with minimal or zero changes.</li>' +
+'<li><b>Rich Built-In Libraries &amp; Modularity:</b> Supports functions, modules, and standard libraries for I/O, math, and networking.</li>' +
+'<li><b>Strong Error Detection &amp; Debugging Support:</b> Clear compile-time/runtime diagnostics and type checking.</li>' +
+'<li><b>Execution Efficiency:</b> Generates fast machine code with low memory overhead.</li>' +
+'</ul>' +
+
+'<h2>3. Language Translators: Compilers vs. Interpreters</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="340" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="190" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Compiler (Whole-Program Translation)</text>' +
+'<text x="190" y="72" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#111">Source (.c) &rarr; [Compiler] &rarr; Machine (.exe)</text>' +
+'<text x="190" y="98" text-anchor="middle" font-size="10" fill="#222">&bull; Translates entire program at once</text>' +
+'<text x="190" y="116" text-anchor="middle" font-size="10" fill="#222">&bull; Lists all syntax errors together at end</text>' +
+'<text x="190" y="134" text-anchor="middle" font-size="10" fill="#222">&bull; Generates standalone fast executable</text>' +
+'<text x="190" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Examples: C, C++, Rust, Go</text>' +
+'<rect x="390" y="20" width="340" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="560" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">2. Interpreter (Line-by-Line Execution)</text>' +
+'<text x="560" y="72" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#111">Source (.py) &rarr; [Interpreter] &rarr; Direct Output</text>' +
+'<text x="560" y="98" text-anchor="middle" font-size="10" fill="#222">&bull; Translates &amp; executes 1 statement at a time</text>' +
+'<text x="560" y="116" text-anchor="middle" font-size="10" fill="#222">&bull; Halts immediately on the first error line</text>' +
+'<text x="560" y="134" text-anchor="middle" font-size="10" fill="#222">&bull; No separate .exe file saved on disk</text>' +
+'<text x="560" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#b36b00">Examples: Python, JavaScript, Ruby</text>' +
+'</svg>' +
+'<figcaption>Figure 1.4: Translation &amp; Execution Pipeline contrasting a Compiler (Whole-File Object Code) with an Interpreter (Line-by-Line).</figcaption>' +
+'</figure>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Comparison Parameter</th><th>Compiler</th><th>Interpreter</th></tr>' +
+'<tr><td><b>Translation Unit</b></td><td>Scans and translates the <b>entire source program</b> at once into object/machine code.</td><td>Translates and executes <b>one line/statement at a time</b>.</td></tr>' +
+'<tr><td><b>Execution Speed</b></td><td><b>Very fast</b> after compilation (no translator needed at runtime).</td><td><b>Slower</b> because each line is re-translated every time a loop runs.</td></tr>' +
+'<tr><td><b>Memory Usage</b></td><td>Requires more memory to store intermediate object and executable files.</td><td>Requires less memory (no separate object file generated).</td></tr>' +
+'<tr><td><b>Debugging &amp; Errors</b></td><td>Displays a complete list of all syntax errors after scanning the whole file.</td><td>Stops immediately at the exact line where an error occurs (easier step-by-step debugging).</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>High-Level Languages (3GL/4GL) boost productivity:</b> Programmers write readable algorithms 10&times; faster than raw binary or assembly.',
+   '<b>Compilers deliver maximum runtime speed; Interpreters simplify interactive debugging:</b> Hybrid languages like Java and Python bytecode combine portability with fast execution.'],
+  ['<b>High-level languages incur translation overhead:</b> Require a Compiler or Interpreter installed on the development machine, whereas Machine Language runs natively without translation.',
+   '<b>Interpreted programs require source code &amp; runtime on every target machine:</b> Unlike compiled <code>.exe</code> binaries, interpreted scripts cannot run standalone without the interpreter.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit I (Computer Fundamentals)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Comparison Tables, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
