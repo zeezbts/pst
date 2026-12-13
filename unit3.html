@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals & Programming: Unit III In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit III</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages &amp; Applications</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: RELATIONAL & LOGICAL OPERATORS */
+add('Unit III','1. Selection Building Blocks: Relational & Logical Operators',
+'<h2>1. Relational Operators (Comparison Operators)</h2>' +
+'<p><b>Relational Operators</b> compare two expressions or values and always evaluate to a <b>Boolean result</b>—either <b>True (1)</b> or <b>False (0)</b>. They form the decision conditions inside <code>if</code> statements and loops:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Operator</th><th>Meaning</th><th>Example (<code>a = 15, b = 20</code>)</th><th>Boolean Result</th></tr>' +
+'<tr><td><code>==</code></td><td>Equal to (NOTE: single <code>=</code> is assignment!)</td><td><code>a == b</code></td><td><code>False (0)</code></td></tr>' +
+'<tr><td><code>!=</code> (or <code>&lt;&gt;</code>)</td><td>Not equal to</td><td><code>a != b</code></td><td><code>True (1)</code></td></tr>' +
+'<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>a &gt; b</code></td><td><code>False (0)</code></td></tr>' +
+'<tr><td><code>&lt;</code></td><td>Less than</td><td><code>a &lt; b</code></td><td><code>True (1)</code></td></tr>' +
+'<tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>a &gt;= 15</code></td><td><code>True (1)</code></td></tr>' +
+'<tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>b &lt;= 10</code></td><td><code>False (0)</code></td></tr>' +
+'</table></div>' +
+
+'<h2>2. Logical Operators (Compound Conditions) &amp; Short-Circuiting</h2>' +
+'<p><b>Logical Operators</b> combine or invert multiple relational expressions into compound decision rules:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="225" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="130" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Logical AND (&amp;&amp; / AND)</text>' +
+'<text x="130" y="74" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">(Cond1) &amp;&amp; (Cond2)</text>' +
+'<text x="130" y="102" text-anchor="middle" font-size="10.5" fill="#222">True ONLY if BOTH</text>' +
+'<text x="130" y="118" text-anchor="middle" font-size="10.5" fill="#222">conditions are True</text>' +
+'<text x="130" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">e.g., marks &gt;= 40 &amp;&amp; att &gt;= 75</text>' +
+'<rect x="262" y="20" width="225" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="374" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">2. Logical OR (|| / OR)</text>' +
+'<text x="374" y="74" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">(Cond1) || (Cond2)</text>' +
+'<text x="374" y="102" text-anchor="middle" font-size="10.5" fill="#222">True if AT LEAST ONE</text>' +
+'<text x="374" y="118" text-anchor="middle" font-size="10.5" fill="#222">condition is True</text>' +
+'<text x="374" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">e.g., day == "Sat" || day == "Sun"</text>' +
+'<rect x="506" y="20" width="225" height="165" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="618" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">3. Logical NOT (! / NOT)</text>' +
+'<text x="618" y="74" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">!(Cond1)</text>' +
+'<text x="618" y="102" text-anchor="middle" font-size="10.5" fill="#222">Unary Negation: flips</text>' +
+'<text x="618" y="118" text-anchor="middle" font-size="10.5" fill="#222">True &rarr; False, False &rarr; True</text>' +
+'<text x="618" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">e.g., !(isLocked)</text>' +
+'</svg>' +
+'<figcaption>Figure 3.1: Logical Operators (&amp;&amp;, ||, !) with Precedence Order: Arithmetic &rarr; Relational (&lt;, &gt;, ==) &rarr; ! &rarr; &amp;&amp; &rarr; ||.</figcaption>' +
+'</figure>' +
+
+'<div class="note"><b>Short-Circuit Evaluation:</b> In <code>A &amp;&amp; B</code>, if <code>A</code> is False, the CPU immediately skips evaluating <code>B</code> because the combined result is guaranteed False. In <code>A || B</code>, if <code>A</code> is True, <code>B</code> is skipped immediately. This protects guards like <code>(den != 0) &amp;&amp; (num / den &gt; 5)</code> from division-by-zero crashes!</div>' +
+
+pc(
+  ['<b>Expresses complex real-world business rules cleanly:</b> Combines age, income, attendance, and eligibility thresholds into readable single-line conditions.',
+   '<b>Short-circuit safety &amp; speed:</b> Prevents null-pointer and division-by-zero runtime errors while skipping unnecessary checks.'],
+  ['<b>Assignment vs. Equality bug (<code>=</code> vs <code>==</code>):</b> Writing <code>if (x = 5)</code> instead of <code>if (x == 5)</code> assigns 5 to <code>x</code> and always evaluates as True in C/C++.',
+   '<b>Chained inequality trap:</b> Writing <code>10 &lt; x &lt; 20</code> in C/Java evaluates <code>(10 &lt; x)</code> to <code>0</code> or <code>1</code>, which is always <code>&lt; 20</code>—must write <code>(x &gt; 10) &amp;&amp; (x &lt; 20)</code>.']
+)
+);
+
+/* TOPIC 2: SELECTION STRUCTURES — SELECTING FROM SEVERAL ALTERNATIVES & APPLICATIONS */
+add('Unit III','2. Selection Structures: Selecting from Several Alternatives & Applications',
+'<h2>1. Four Forms of Selection (Decision-Making) Structures</h2>' +
+'<p><b>Selection Structures</b> allow a program to choose different execution paths at runtime depending on whether a condition evaluates to True or False:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="170" height="188" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="101" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Single-Way (if)</text>' +
+'<polygon points="101,58 142,80 101,102 60,80" fill="#2f8d46"/><text x="101" y="84" text-anchor="middle" font-size="9.5" fill="#fff">Cond?</text>' +
+'<rect x="64" y="122" width="74" height="28" rx="4" fill="#fff" stroke="#2f8d46"/><text x="101" y="140" text-anchor="middle" font-size="9.5" fill="#111">True Block</text>' +
+'<line x1="101" y1="102" x2="101" y2="122" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="101" y="176" text-anchor="middle" font-size="9.5" fill="#333">Runs block only if True;</text>' +
+'<text x="101" y="191" text-anchor="middle" font-size="9.5" fill="#333">skips if False</text>' +
+'<rect x="198" y="18" width="170" height="188" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="283" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">2. Two-Way (if-else)</text>' +
+'<polygon points="283,58 324,80 283,102 242,80" fill="#2f8d46"/><text x="283" y="84" text-anchor="middle" font-size="9.5" fill="#fff">Cond?</text>' +
+'<rect x="212" y="122" width="62" height="28" rx="4" fill="#e8f5ec" stroke="#2f8d46"/><text x="243" y="140" text-anchor="middle" font-size="9" fill="#111">If True</text>' +
+'<rect x="292" y="122" width="62" height="28" rx="4" fill="#fdecea" stroke="#c0392b"/><text x="323" y="140" text-anchor="middle" font-size="9" fill="#111">If False</text>' +
+'<text x="283" y="176" text-anchor="middle" font-size="9.5" fill="#333">Mutually exclusive:</text>' +
+'<text x="283" y="191" text-anchor="middle" font-size="9.5" fill="#333">Even/Odd, Pass/Fail</text>' +
+'<rect x="380" y="18" width="170" height="188" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="465" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">3. Multi-Way Ladder</text>' +
+'<text x="465" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if (c1) ...<br></text>' +
+'<text x="465" y="88" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">else if (c2) ...</text>' +
+'<text x="465" y="108" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">else if (c3) ...</text>' +
+'<text x="465" y="128" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#b36b00">else default...</text>' +
+'<text x="465" y="176" text-anchor="middle" font-size="9.5" fill="#333">Range comparisons:</text>' +
+'<text x="465" y="191" text-anchor="middle" font-size="9.5" fill="#333">Grade slabs, Tax brackets</text>' +
+'<rect x="562" y="18" width="172" height="188" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="648" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">4. Switch-Case</text>' +
+'<text x="648" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">switch(choice) {</text>' +
+'<text x="648" y="88" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">  case 1: ... break;</text>' +
+'<text x="648" y="108" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">  case 2: ... break;</text>' +
+'<text x="648" y="128" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#c0392b">  default: ... }</text>' +
+'<text x="648" y="176" text-anchor="middle" font-size="9.5" fill="#333">Exact discrete matching:</text>' +
+'<text x="648" y="191" text-anchor="middle" font-size="9.5" fill="#333">ATM menus, Calculators</text>' +
+'</svg>' +
+'<figcaption>Figure 3.2: Selecting from Several Alternatives — Single-Way if, Two-Way if-else, Multi-Way else-if Ladder, and Switch-Case.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Applications of Selection Structures</h2>' +
+'<ul>' +
+'<li><b>Menu-Driven Applications (ATM / Calculator):</b> Using <code>switch(option)</code> to route user selections (1: Deposit, 2: Withdraw, 3: Balance Inquiry).</li>' +
+'<li><b>Academic Grading &amp; Progressive Electricity/Income Tax Slabs:</b> Using <code>else-if</code> ladders to map continuous numeric ranges into grades (<code>O, A+, A, B, Fail</code>) or tiered billing rates.</li>' +
+'<li><b>Input Validation &amp; Leap-Year / Quadratic Root Classification:</b> Checking discriminant <code>D = b<sup>2</sup> &minus; 4ac</code> (<code>D &gt; 0</code> real &amp; distinct, <code>D == 0</code> real &amp; equal, <code>D &lt; 0</code> complex roots).</li>' +
+'</ul>' +
+
+'<h2>3. Interactive Multi-Way Selection Simulator (Electricity Slab &amp; Grade Calculator)</h2>' +
+c('ELSE-IF LADDER: University Grade & Electricity Bill Tier Classification\n' +
+  '  Marks >= 90 -> "O (Outstanding)" | >= 80 -> "A+" | >= 70 -> "A" | >= 50 -> "B" | < 50 -> "RA (Reappear)"',
+  '<div>' +
+  'Enter Marks (0–100): <input id="sel_m" type="number" value="84" min="0" max="100" oninput="evalGrade()" style="width:75px;padding:4px;border:1px solid #999;border-radius:4px"> ' +
+  '<span id="sel_out" style="margin-left:10px;font-family:Consolas,monospace;font-size:.92rem">Branch Taken: <b style="color:#1f6b33">else if (marks &gt;= 80) &rarr; Grade A+</b></span>' +
+  '</div>' +
+  '<script>function evalGrade(){var m=Number(document.getElementById("sel_m").value),g="";if(m<0||m>100)g="<b style=color:#c0392b>Invalid Marks (Out of 0-100)</b>";else if(m>=90)g="<b style=color:#1f6b33>if (marks &gt;= 90) &rarr; Grade O (Outstanding)</b>";else if(m>=80)g="<b style=color:#1f6b33>else if (marks &gt;= 80) &rarr; Grade A+</b>";else if(m>=70)g="<b style=color:#1f6b33>else if (marks &gt;= 70) &rarr; Grade A</b>";else if(m>=50)g="<b style=color:#b36b00>else if (marks &gt;= 50) &rarr; Grade B (Pass)</b>";else g="<b style=color:#c0392b>else &rarr; Grade RA (Fail)</b>";document.getElementById("sel_out").innerHTML="Branch Taken: "+g;}<\/script>',
+  'Interactive Else-If Selection Ladder Tracer') +
+
+pc(
+  ['<b>Intelligent adaptive behavior:</b> Programs handle different user roles, edge cases, and invalid inputs gracefully.',
+   '<b>Fast jump-table optimization:</b> Compilers optimize dense <code>switch-case</code> blocks into <code>O(1)</code> jump tables.'],
+  ['<b>Switch-case fall-through bug:</b> Forgetting <code>break;</code> at the end of a <code>case</code> causes execution to fall straight into the next case.',
+   '<b>Deeply nested if-else ("Arrow anti-pattern"):</b> Nesting 5+ levels of <code>if</code> statements hurts readability and causes "dangling else" confusion.']
+)
+);
+
+/* TOPIC 3: REPETITION STRUCTURES — COUNTER CONTROLLED LOOPS, NESTED LOOPS & APPLICATIONS */
+add('Unit III','3. Repetition Structures: Counter-Controlled Loops, Nested Loops & Applications',
+'<h2>1. Counter-Controlled vs. Sentinel-Controlled Loops</h2>' +
+'<p><b>Repetition Structures (Iteration / Loops)</b> execute a block of statements repeatedly as long as a loop-continuation condition remains True:</p>' +
+'<ul>' +
+'<li><b>Counter-Controlled Loop (Definite Iteration):</b> Used when the <b>exact number of iterations <code>N</code> is known in advance</b>. Requires three components: (1) <b>Initialization</b> (<code>i = 1</code>), (2) <b>Test Condition</b> (<code>i &lt;= N</code>), and (3) <b>Update / Increment</b> (<code>i++</code>)—typically implemented using a <b><code>for</code> loop</b>.</li>' +
+'<li><b>Sentinel / Event-Controlled Loop (Indefinite Iteration):</b> Repeats until a special stopping value (<i>sentinel</i>, such as <code>-1</code> or <code>EOF</code>) is encountered—typically implemented using <b><code>while</code></b> (entry-controlled, runs 0 or more times) or <b><code>do...while</code></b> (exit-controlled, guaranteed to run at least once).</li>' +
+'</ul>' +
+
+'<h2>2. Nested Loops (Loop Inside Another Loop)</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="18" width="350" height="170" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="195" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Outer Loop (Controls Rows: i = 1 to 3)</text>' +
+'<rect x="45" y="56" width="300" height="96" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="195" y="78" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">Inner Loop (Controls Columns: j = 1 to 4)</text>' +
+'<text x="195" y="102" text-anchor="middle" font-size="10" fill="#222">Runs completely from j=1..4 for EACH</text>' +
+'<text x="195" y="118" text-anchor="middle" font-size="10" fill="#222">single tick of the Outer Loop i</text>' +
+'<text x="195" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Total Iterations = Outer &times; Inner = 3 &times; 4 = 12</text>' +
+'<text x="195" y="176" text-anchor="middle" font-size="9.5" fill="#1f6b33">Like hours hand (outer) &amp; minutes hand (inner)</text>' +
+'<rect x="395" y="18" width="335" height="170" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="562" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Applications of Repetition Structures</text>' +
+'<text x="562" y="68" text-anchor="middle" font-size="10" fill="#222">&bull; <b>Math Series &amp; Factorials:</b> N!, Fibonacci, Prime check</text>' +
+'<text x="562" y="88" text-anchor="middle" font-size="10" fill="#222">&bull; <b>Digit Extraction:</b> Reverse number, Palindrome, Armstrong</text>' +
+'<text x="562" y="108" text-anchor="middle" font-size="10" fill="#222">&bull; <b>Nested Loops:</b> 2-D Matrices, Bubble/Selection Sort,</text>' +
+'<text x="562" y="124" text-anchor="middle" font-size="10" fill="#222">  Multiplication tables, Star/Number triangle patterns</text>' +
+'<text x="562" y="152" text-anchor="middle" font-size="10" fill="#222">&bull; <b>Input Retry Loops:</b> ATM PIN validation (max 3 tries)</text>' +
+'</svg>' +
+'<figcaption>Figure 3.3: Nested Loop Execution Hierarchy (Outer Row Loop &times; Inner Column Loop) and Key Programming Applications.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Interactive Nested Loop Star/Number Pattern Generator</h2>' +
+c('for (i = 1; i <= rows; i++) {          // Outer loop: rows\n' +
+  '  for (j = 1; j <= i; j++) {           // Inner loop: columns per row\n' +
+  '    print("* ");\n' +
+  '  }\n' +
+  '  print("\\n");\n' +
+  '}',
+  '<div>' +
+  'Rows (1–8): <input id="nl_r" type="number" value="5" min="1" max="8" oninput="genPat()" style="width:65px;padding:4px"> ' +
+  'Pattern: <select id="nl_t" onchange="genPat()" style="padding:4px"><option value="star">Right Triangle (*)</option><option value="num">Column Numbers (1..i)</option><option value="mul">Multiplication Grid (i*j)</option></select>' +
+  '<pre id="nl_out" style="margin-top:8px;background:#fff;color:#111">* \n* * \n* * * \n* * * * \n* * * * * </pre>' +
+  '</div>' +
+  '<script>function genPat(){var r=Math.min(8,Math.max(1,Number(document.getElementById("nl_r").value)));var t=document.getElementById("nl_t").value;var s="";for(var i=1;i<=r;i++){for(var j=1;j<=(t==="mul"?r:i);j++){s+=(t==="star"?"* ":t==="num"?j+" ":(i*j).toString().padStart(3," "));}s+="\\n";}document.getElementById("nl_out").textContent=s;}<\/script>',
+  'Live Nested Loop Pattern & Multiplication Matrix Simulator') +
+
+pc(
+  ['<b>Eliminates repetitive code (DRY principle):</b> A 4-line loop processes 1,000,000 student records effortlessly.',
+   '<b>Essential for multi-dimensional data:</b> Nested loops naturally traverse rows and columns of matrices, images, and spreadsheets.'],
+  ['<b>Infinite loop freeze hazard:</b> Forgetting to update the loop counter (or writing an always-True condition) hangs the program permanently.',
+   '<b>Off-by-one boundary errors &amp; O(N<sup>2</sup>) slowdown:</b> Using <code>&lt;</code> vs <code>&lt;=</code> skips the final element, while deeply nested loops (<code>O(N<sup>3</sup>)</code>) become slow on large datasets.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit III (Control Structures)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

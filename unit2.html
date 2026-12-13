@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals & Programming: Unit II In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit II</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages &amp; Benefits</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Drawbacks</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: DATA TYPES, I/O, ARITHMETIC OPERATORS & HIERARCHY OF OPERATIONS */
+add('Unit II','1. Data Types, Input/Output, Arithmetic Operators & Hierarchy of Operations',
+'<h2>1. Fundamental Data Types &amp; Input-Processing-Output (IPO)</h2>' +
+'<p>A <b>Data Type</b> defines the kind of values a variable can hold, how much memory (bytes) it occupies, and which operations can be performed on it:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Data Type</th><th>Typical Size</th><th>Value Range / Representation</th><th>Examples</th></tr>' +
+'<tr><td><b>Integer (<code>int</code>)</b></td><td>2 or 4 bytes</td><td>Whole numbers without fractional parts (positive, negative, zero)</td><td><code>-42, 0, 1024</code></td></tr>' +
+'<tr><td><b>Floating-Point (<code>float / double</code>)</b></td><td>4 or 8 bytes</td><td>Real numbers with decimal points or scientific notation</td><td><code>3.14159, -0.005, 2.5e4</code></td></tr>' +
+'<tr><td><b>Character (<code>char</code>)</b></td><td>1 byte (ASCII) / 2 bytes (Unicode)</td><td>A single letter, digit, or punctuation symbol enclosed in single quotes</td><td><code>\'A\', \'7\', \'$\'</code></td></tr>' +
+'<tr><td><b>String (<code>string</code>)</b></td><td>Variable (1 byte/char + null)</td><td>A sequence of zero or more characters enclosed in double quotes</td><td><code>"Chennai", "CS101"</code></td></tr>' +
+'<tr><td><b>Boolean (<code>bool</code>)</b></td><td>1 bit / 1 byte</td><td>Logical truth values only</td><td><code>True (1), False (0)</code></td></tr>' +
+'</table></div>' +
+
+'<h2>2. Arithmetic Operators &amp; Hierarchy of Operations (Precedence)</h2>' +
+'<p>When an arithmetic expression contains multiple operators, the computer evaluates them strictly according to <b>Operator Precedence (Hierarchy)</b> and <b>Associativity</b> (Left-to-Right for equal-priority operators):</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="165" height="165" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="100" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">Priority 1 (Highest)</text>' +
+'<text x="100" y="80" text-anchor="middle" font-size="22" font-family="Consolas,monospace" font-weight="bold" fill="#111">( )</text>' +
+'<text x="100" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Parentheses</text>' +
+'<text x="100" y="132" text-anchor="middle" font-size="9.5" fill="#444">Innermost brackets</text>' +
+'<text x="100" y="148" text-anchor="middle" font-size="9.5" fill="#444">evaluated first</text>' +
+'<rect x="198" y="20" width="165" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="280" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">Priority 2</text>' +
+'<text x="280" y="80" text-anchor="middle" font-size="20" font-family="Consolas,monospace" font-weight="bold" fill="#111">^  or  **</text>' +
+'<text x="280" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Exponentiation</text>' +
+'<text x="280" y="132" text-anchor="middle" font-size="9.5" fill="#444">Power / Raising to</text>' +
+'<text x="280" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Right-to-Left)</text>' +
+'<rect x="378" y="20" width="175" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="465" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Priority 3</text>' +
+'<text x="465" y="80" text-anchor="middle" font-size="20" font-family="Consolas,monospace" font-weight="bold" fill="#111">*   /   %</text>' +
+'<text x="465" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Mul, Div &amp; Modulo</text>' +
+'<text x="465" y="132" text-anchor="middle" font-size="9.5" fill="#444">% gives remainder</text>' +
+'<text x="465" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Left-to-Right)</text>' +
+'<rect x="568" y="20" width="165" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="650" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Priority 4 (Lowest)</text>' +
+'<text x="650" y="80" text-anchor="middle" font-size="22" font-family="Consolas,monospace" font-weight="bold" fill="#111">+    &minus;</text>' +
+'<text x="650" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Add &amp; Subtract</text>' +
+'<text x="650" y="132" text-anchor="middle" font-size="9.5" fill="#444">Evaluated last</text>' +
+'<text x="650" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Left-to-Right)</text>' +
+'</svg>' +
+'<figcaption>Figure 2.1: Arithmetic Operator Precedence Hierarchy (PEMDAS / BEDMAS) from Highest Priority to Lowest Priority.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Worked Precedence Step-by-Step Trace &amp; Interactive Evaluator</h2>' +
+c('Evaluate:  X = 10 + (6 * 3 - 4) / 2 ^ 2 + 17 % 5\n\n' +
+  '  Step 1 (Parentheses * first) : 6 * 3 = 18        => 10 + (18 - 4) / 2 ^ 2 + 17 % 5\n' +
+  '  Step 2 (Parentheses - next)  : 18 - 4 = 14       => 10 + 14 / 2 ^ 2 + 17 % 5\n' +
+  '  Step 3 (Exponentiation ^)    : 2 ^ 2 = 4         => 10 + 14 / 4 + 17 % 5\n' +
+  '  Step 4 (Division / Left->Rt) : 14 / 4 = 3.5      => 10 + 3.5 + 17 % 5\n' +
+  '  Step 5 (Modulo % remainder)  : 17 % 5 = 2        => 10 + 3.5 + 2\n' +
+  '  Step 6 (Addition + Left->Rt) : 13.5 + 2 = 15.5   => Final Result X = 15.5',
+  '<div>' +
+  'Expression (use <code>**</code> for power): <input id="op_exp" type="text" value="10 + (6 * 3 - 4) / 2 ** 2 + 17 % 5" style="width:290px;padding:4px;font-family:Consolas,monospace;border:1px solid #999;border-radius:4px"> ' +
+  '<button type="button" onclick="try{var v=Function(\'return (\'+document.getElementById(\'op_exp\').value+\')\')();document.getElementById(\'op_res\').innerHTML=\'Evaluated Value = <b style=color:#1f6b33>\'+v+\'</b>\';}catch(err){document.getElementById(\'op_res\').innerHTML=\'<b style=color:#c0392b>Invalid arithmetic expression</b>\';}" style="background:#2f8d46;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Evaluate</button>' +
+  '<div id="op_res" style="margin-top:8px;font-family:Consolas,monospace;font-size:.9rem">Evaluated Value = <b style="color:#1f6b33">15.5</b></div>' +
+  '</div>',
+  'Operator Precedence Trace & Live Arithmetic Evaluator') +
+
+pc(
+  ['<b>Strict type safety prevents corrupted calculations:</b> Separating integer arithmetic from floating-point and string data catches mismatched operations early.',
+   '<b>Unambiguous expression evaluation:</b> Universal operator precedence guarantees identical math results across compilers.'],
+  ['<b>Integer division truncation trap:</b> In languages like C/C++/Java, <code>5 / 2</code> evaluates to integer <code>2</code> instead of <code>2.5</code> unless at least one operand is float (<code>5.0 / 2</code>).',
+   '<b>Modulo (<code>%</code>) restriction:</b> Standard remainder operator <code>%</code> works only on integer operands, not floating-point numbers.']
+)
+);
+
+/* TOPIC 2: PROGRAM DEVELOPMENT CYCLE (PDC) & MODULAR PROGRAMMING */
+add('Unit II','2. Program Development Cycle (PDC) & Modular Programming',
+'<h2>1. Six Phases of the Program Development Cycle (PDC)</h2>' +
+'<p>Professional software is never written by jumping straight to keyboard coding. The <b>Program Development Cycle (PDC)</b> is a disciplined six-stage engineering workflow that transforms a real-world problem into a verified, maintainable software application:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="24" width="110" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="69" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. Problem</text>' +
+'<text x="69" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Analysis</text>' +
+'<text x="69" y="92" text-anchor="middle" font-size="9.5" fill="#222">Define Inputs,</text>' +
+'<text x="69" y="108" text-anchor="middle" font-size="9.5" fill="#222">Outputs &amp;</text>' +
+'<text x="69" y="124" text-anchor="middle" font-size="9.5" fill="#222">Constraints</text>' +
+'<rect x="136" y="24" width="110" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="191" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">2. Program</text>' +
+'<text x="191" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Design</text>' +
+'<text x="191" y="92" text-anchor="middle" font-size="9.5" fill="#222">Algorithm,</text>' +
+'<text x="191" y="108" text-anchor="middle" font-size="9.5" fill="#222">Flowchart,</text>' +
+'<text x="191" y="124" text-anchor="middle" font-size="9.5" fill="#222">Pseudocode</text>' +
+'<rect x="258" y="24" width="110" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="313" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">3. Coding</text>' +
+'<text x="313" y="92" text-anchor="middle" font-size="9.5" fill="#222">Translate logic</text>' +
+'<text x="313" y="108" text-anchor="middle" font-size="9.5" fill="#222">into C / Python</text>' +
+'<text x="313" y="124" text-anchor="middle" font-size="9.5" fill="#222">+ Comments</text>' +
+'<rect x="380" y="24" width="110" height="165" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="435" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">4. Testing &amp;</text>' +
+'<text x="435" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Debugging</text>' +
+'<text x="435" y="92" text-anchor="middle" font-size="9.5" fill="#222">Fix Syntax,</text>' +
+'<text x="435" y="108" text-anchor="middle" font-size="9.5" fill="#222">Runtime &amp;</text>' +
+'<text x="435" y="124" text-anchor="middle" font-size="9.5" fill="#222">Logic Errors</text>' +
+'<rect x="502" y="24" width="110" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="557" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">5. Documen-</text>' +
+'<text x="557" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">tation</text>' +
+'<text x="557" y="92" text-anchor="middle" font-size="9.5" fill="#222">User Manual &amp;</text>' +
+'<text x="557" y="108" text-anchor="middle" font-size="9.5" fill="#222">Technical</text>' +
+'<text x="557" y="124" text-anchor="middle" font-size="9.5" fill="#222">Design Guide</text>' +
+'<rect x="624" y="24" width="112" height="165" rx="8" fill="#fff" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="680" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">6. Mainte-</text>' +
+'<text x="680" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">nance</text>' +
+'<text x="680" y="92" text-anchor="middle" font-size="9.5" fill="#222">Bug patches,</text>' +
+'<text x="680" y="108" text-anchor="middle" font-size="9.5" fill="#222">feature updates</text>' +
+'<text x="680" y="124" text-anchor="middle" font-size="9.5" fill="#222">&amp; scaling</text>' +
+'</svg>' +
+'<figcaption>Figure 2.2: Six Sequential &amp; Iterative Phases of the Program Development Cycle (PDC).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Structured &amp; Modular Programming (Top-Down Design)</h2>' +
+'<ul>' +
+'<li><b>Structured Programming:</b> Restricts control flow strictly to three fundamental building blocks—<b>Sequence</b> (top-to-bottom statements), <b>Selection</b> (<code>if / switch</code> branching), and <b>Iteration</b> (<code>for / while</code> loops)—eliminating unstructured <code>GOTO</code> spaghetti code.</li>' +
+'<li><b>Modular Programming:</b> Divides a large complex program into small, independent, self-contained sub-tasks called <b>Modules (Functions / Procedures)</b> using <b>Top-Down Design</b> (e.g., splitting a Payroll System into <code>readEmployee()</code>, <code>calculateTax()</code>, and <code>printPayslip()</code>).</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Parallel team development:</b> Different programmers can write, test, and debug separate modules simultaneously.',
+   '<b>Code reusability &amp; easy maintenance:</b> A verified module (like <code>validateEmail()</code>) can be reused across multiple programs, and fixing a bug inside one module does not break unrelated modules.'],
+  ['<b>Inter-module interface overhead:</b> Passing numerous parameters between dozens of tiny modules requires careful data-coupling design and slight function-call overhead.']
+)
+);
+
+/* TOPIC 3: ALGORITHMS, FLOWCHARTS & PSEUDOCODE */
+add('Unit II','3. Structured Design Tools: Algorithms, Flowcharts & Pseudocode',
+'<h2>1. Algorithms: Definition &amp; Features of a Good Algorithm</h2>' +
+'<p>An <b>Algorithm</b> is a finite, step-by-step, unambiguous sequence of well-defined instructions for solving a computational problem.</p>' +
+'<ol>' +
+'<li><b>Input:</b> Accepts zero or more clearly specified inputs externally.</li>' +
+'<li><b>Output:</b> Produces at least one well-defined output result.</li>' +
+'<li><b>Definiteness (Unambiguity):</b> Every step must be crystal clear with only one exact meaning (no vague phrases like <i>"add a few numbers"</i>).</li>' +
+'<li><b>Finiteness:</b> Must terminate after a finite number of steps (never enter an infinite loop).</li>' +
+'<li><b>Effectiveness:</b> Every instruction must be basic enough to be carried out mechanically in finite time.</li>' +
+'</ol>' +
+pc(
+  ['Language-independent blueprint easy to analyze for time and space complexity before coding.',
+   'Simplifies debugging by catching logical flaws early on paper.'],
+  ['Writing step-by-step text algorithms for large systems with complex nested branches becomes verbose and hard to visualize.']
+) +
+
+'<h2>2. Flowcharts: Standard Symbols, Types, When to Use &amp; Limitations</h2>' +
+'<p>A <b>Flowchart</b> is a diagrammatic representation of an algorithm using standardized geometric symbols connected by directional flowlines (arrows).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="135" height="90" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<rect x="38" y="34" width="90" height="32" rx="16" fill="#2f8d46"/>' +
+'<text x="83" y="54" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">START / STOP</text>' +
+'<text x="83" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Terminal (Oval)</text>' +
+'<rect x="162" y="18" width="135" height="90" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<polygon points="192,34 282,34 268,66 178,66" fill="#2f8d46"/>' +
+'<text x="230" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">READ / PRINT</text>' +
+'<text x="230" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Input/Output</text>' +
+'<rect x="308" y="18" width="135" height="90" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<rect x="328" y="34" width="95" height="32" fill="#2f8d46"/>' +
+'<text x="375" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">X = A + B</text>' +
+'<text x="375" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Process (Rect)</text>' +
+'<rect x="454" y="18" width="135" height="90" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.8"/>' +
+'<polygon points="521,28 566,50 521,72 476,50" fill="#d9822b"/>' +
+'<text x="521" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">A &gt; B?</text>' +
+'<text x="521" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#b36b00">Decision (Diamond)</text>' +
+'<rect x="600" y="18" width="134" height="90" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
+'<circle cx="645" cy="50" r="14" fill="#c0392b"/><text x="645" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">A</text>' +
+'<line x1="670" y1="50" x2="712" y2="50" stroke="#c0392b" stroke-width="2.5"/><polygon points="712,45 720,50 712,55" fill="#c0392b"/>' +
+'<text x="667" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Connector &amp; Flow</text>' +
+'<rect x="16" y="122" width="718" height="86" rx="6" fill="#fff" stroke="#ddd"/>' +
+'<text x="375" y="144" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">Four Standard Types of Flowcharts</text>' +
+'<text x="375" y="166" text-anchor="middle" font-size="10" fill="#222"><b>1. Program Flowchart:</b> Detailed step-by-step logic of a single program &nbsp;|&nbsp; <b>2. System Flowchart:</b> High-level hardware/file data flow</text>' +
+'<text x="375" y="186" text-anchor="middle" font-size="10" fill="#222"><b>3. Document Flowchart:</b> Tracks physical/digital forms across departments &nbsp;|&nbsp; <b>4. Process Flowchart:</b> Maps business/industrial workflow</text>' +
+'</svg>' +
+'<figcaption>Figure 2.3: Standard ANSI/ISO Flowchart Symbols (Terminal, I/O Parallelogram, Process Rectangle, Decision Diamond, Connector) &amp; Flowchart Types.</figcaption>' +
+'</figure>' +
+
+'<ul>' +
+'<li><b>When to Use Flowcharts:</b> Best for visualizing branching logic in small-to-medium algorithms (under 25–30 steps), teaching beginners, and communicating workflows to non-technical stakeholders.</li>' +
+'</ul>' +
+pc(
+  ['<b>Visual clarity:</b> Shapes and arrows reveal loops and conditional branches at a single glance.',
+   '<b>Effective communication &amp; documentation:</b> Bridges the gap between clients, analysts, and programmers.'],
+  ['<b>Time-consuming to draw &amp; modify:</b> Inserting one new decision box mid-chart forces redrawing all downstream symbols and arrows.',
+   '<b>Unmanageable on complex enterprise programs:</b> Multi-thousand-line systems produce sprawling "spaghetti" diagrams across dozens of pages.']
+) +
+
+'<h2>3. Pseudocode: Writing Structured English Logic</h2>' +
+'<p><b>Pseudocode</b> ("false code") expresses program logic using structured English keywords (<code>BEGIN, READ, IF...THEN...ELSE...ENDIF, WHILE...ENDWHILE, PRINT, END</code>) indented like real code without worrying about strict language punctuation (semicolons or braces). It is much faster to write and modify than a flowchart.</p>' +
+c('ALGORITHM & PSEUDOCODE: Find Largest of Three Numbers (A, B, C)\n\n' +
+  'BEGIN\n' +
+  '  PRINT "Enter three numbers A, B, C:"\n' +
+  '  READ A, B, C\n' +
+  '  IF (A >= B) AND (A >= C) THEN\n' +
+  '    MAX = A\n' +
+  '  ELSE IF (B >= A) AND (B >= C) THEN\n' +
+  '    MAX = B\n' +
+  '  ELSE\n' +
+  '    MAX = C\n' +
+  '  ENDIF\n' +
+  '  PRINT "Largest number is ", MAX\n' +
+  'END',
+  'Notice how Pseudocode uses uppercase control keywords (IF/THEN/ELSE/ENDIF) and indentation—ready to translate directly into C, Java, or Python!',
+  'Standard Pseudocode Example')
+);
+
+/* TOPIC 4: CODING, DOCUMENTING & TESTING A PROGRAM (COMMENTS & TYPES OF ERRORS) */
+add('Unit II','4. Coding, Documenting & Testing a Program (Comments & Types of Errors)',
+'<h2>1. Program Documentation &amp; Comment Lines</h2>' +
+'<p><b>Documentation</b> explains how a program works both internally (inside source code) and externally (User Manuals &amp; Technical Manuals). <b>Comment Lines</b> are non-executable explanatory notes written by programmers inside source code that are completely ignored by the Compiler or Interpreter:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Language</th><th>Single-Line Comment Syntax</th><th>Multi-Line / Block Comment Syntax</th></tr>' +
+'<tr><td><b>C / C++ / Java / JS</b></td><td><code>// Calculates net salary after tax</code></td><td><code>/* Multi-line header explaining<br>   author, date, and module purpose */</code></td></tr>' +
+'<tr><td><b>Python</b></td><td><code># Read student marks from input</code></td><td><code>\'\'\' Triple-quoted docstring<br>    documenting function behavior \'\'\'</code></td></tr>' +
+'</table></div>' +
+
+'<h2>2. Testing, Debugging &amp; Three Types of Programming Errors</h2>' +
+'<p><b>Testing</b> is the process of executing a program with sample inputs (including normal, boundary, and invalid test cases) to uncover defects, whereas <b>Debugging</b> is locating and fixing the root cause of those errors. Programming errors fall into three distinct categories:</p>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Error Type</th><th>When Detected</th><th>Cause &amp; Concrete Example</th></tr>' +
+'<tr><td><b>1. Syntax Error<br>(Compile-Time Error)</b></td><td>During <b>Compilation / Parsing</b> (before execution starts)</td><td>Violating grammatical rules of the programming language—e.g., missing semicolon <code>printf("Hi")</code>, misspelled keyword <code>whlie</code>, or unmatched parentheses. Easiest to fix because the compiler pinpoints the exact line.</td></tr>' +
+'<tr><td><b>2. Runtime Error<br>(Execution Error)</b></td><td>During <b>Program Execution</b> (crashes mid-run)</td><td>Legal syntax that asks the CPU/OS to perform an impossible operation at runtime—e.g., <b>Division by Zero (<code>x / 0</code>)</b>, array index out of bounds, or opening a non-existent file.</td></tr>' +
+'<tr><td><b>3. Logical Error<br>(Semantic Error)</b></td><td><b>Never flagged by compiler or OS!</b> Discovered only by verifying output</td><td>Program compiles and runs cleanly without crashing, but produces the <b>wrong answer</b> due to flawed human algorithm—e.g., writing <code>avg = a + b / 2</code> instead of <code>(a + b) / 2</code>, or using <code>&lt;</code> instead of <code>&gt;</code>. <b>Hardest error to detect!</b></td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Self-documenting maintainable code:</b> Clear comments and variable names cut future debugging time by over 50%.',
+   '<b>Systematic boundary testing:</b> Testing zero, negative, and maximum inputs catches runtime crashes before deployment.'],
+  ['<b>Outdated misleading comments:</b> Updating code without updating its comments confuses future developers.',
+   '<b>Silent logical bugs:</b> A program with zero syntax or runtime errors can still corrupt financial or medical results if edge-case logic is not tested thoroughly.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II (PDC, Flowcharts & Errors)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Evaluators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

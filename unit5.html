@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals & Programming: Unit V In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit V</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: DATA FLOW DIAGRAMS (DFD) — DEFINITION, SYMBOLS & TYPES */
+add('Unit V','1. Data Flow Diagrams (DFD): Definition, Symbols & Types',
+'<h2>1. What is a Data Flow Diagram (DFD)?</h2>' +
+'<p>A <b>Data Flow Diagram (DFD)</b> is a structured systems-analysis graphical model that maps how <b>data enters</b> a system, how it is <b>transformed by processes</b>, where it is <b>stored</b>, and how it leaves as <b>output</b>. Unlike a Flowchart (which shows <i>control flow</i>—loops and decisions), a DFD shows <b>pure data flow</b> without loops or conditional diamonds.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="16" width="168" height="92" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<rect x="44" y="32" width="112" height="34" fill="#fff" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="100" y="53" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">STUDENT</text>' +
+'<text x="100" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">1. External Entity</text>' +
+'<rect x="196" y="16" width="172" height="92" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.8"/>' +
+'<circle cx="282" cy="49" r="22" fill="#d9822b"/><text x="282" y="53" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">1.0 Calc</text>' +
+'<text x="282" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#b36b00">2. Process (Bubble)</text>' +
+'<rect x="380" y="16" width="172" height="92" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<line x1="406" y1="36" x2="526" y2="36" stroke="#1f6b33" stroke-width="2.2"/>' +
+'<line x1="406" y1="62" x2="526" y2="62" stroke="#1f6b33" stroke-width="2.2"/>' +
+'<text x="466" y="53" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">D1 | Marks File</text>' +
+'<text x="466" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">3. Data Store</text>' +
+'<rect x="564" y="16" width="170" height="92" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
+'<line x1="590" y1="49" x2="700" y2="49" stroke="#c0392b" stroke-width="2.5"/>' +
+'<polygon points="700,44 710,49 700,54" fill="#c0392b"/>' +
+'<text x="649" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Exam_Form</text>' +
+'<text x="649" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">4. Data Flow Arrow</text>' +
+'<rect x="16" y="122" width="718" height="86" rx="6" fill="#fff" stroke="#ddd"/>' +
+'<text x="375" y="144" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">Types of DFDs: Logical vs. Physical &amp; Hierarchical Levels (Level 0, Level 1, Level 2)</text>' +
+'<text x="375" y="166" text-anchor="middle" font-size="10" fill="#222"><b>Context Diagram (Level 0):</b> Entire system shown as ONE single Process 0 surrounded by External Entities (No Data Stores).</text>' +
+'<text x="375" y="186" text-anchor="middle" font-size="10" fill="#222"><b>Level 1 &amp; Level 2 DFDs:</b> Decomposes Process 0 into numbered sub-processes (1.0, 2.0, 3.0) + Data Stores (D1, D2) while balancing I/O.</text>' +
+'</svg>' +
+'<figcaption>Figure 5.1: Four Standard Yourdon/Gane-Sarson DFD Symbols (External Entity, Process, Data Store, Data Flow) &amp; DFD Hierarchy.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Types &amp; Rules of DFDs</h2>' +
+'<ul>' +
+'<li><b>Logical DFD vs. Physical DFD:</b> A <b>Logical DFD</b> focuses on <i>what</i> business data flows occur independent of technology (e.g., <i>"Verify Fee Payment"</i>). A <b>Physical DFD</b> shows <i>how</i> the system is implemented (specific software modules, SQL tables, clerks, or printed receipts).</li>' +
+'<li><b>Golden DFD Syntax Rules:</b> Every Process must have at least one input and one output (no "Black Holes" with input-only, and no "Miracles" with output-only). Data cannot move directly between two External Entities or two Data Stores without passing through a Process.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Clear non-technical communication:</b> Clients and analysts immediately understand end-to-end data movement without reading code.',
+   '<b>Top-down hierarchical refinement:</b> Level 0 Context Diagrams stay uncluttered while Level 1/2 DFDs expose subsystem detail.'],
+  ['<b>Shows zero timing, sequence, or loop control:</b> A DFD does not show which process runs first, how many times a loop repeats, or error-branching conditions.',
+   '<b>Large systems become dense:</b> Decomposing beyond Level 2 creates hundreds of intersecting data-flow arrows.']
+)
+);
+
+/* TOPIC 2: PROGRAM MODULES — SUBPROGRAMS, PARAMETERS, SCOPE, FUNCTIONS & RECURSION */
+add('Unit V','2. Program Modules: Subprograms, Value vs. Reference Parameters, Scope & Recursion',
+'<h2>1. Subprograms &amp; Functions (Modular Decomposition)</h2>' +
+'<p>A <b>Subprogram (Function / Procedure)</b> is a named, self-contained block of code that performs a single well-defined task and can be invoked (called) repeatedly from <code>main()</code> or other functions. Functions return a single value via <code>return</code> (or <code>void</code> when returning nothing).</p>' +
+
+'<h2>2. Parameter Passing: Pass-by-Value vs. Pass-by-Reference</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="340" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="188" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Pass-by-Value (Copy of Value)</text>' +
+'<text x="188" y="72" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#111">Caller x = 10  &rarr;  Formal param a = 10</text>' +
+'<text x="188" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Allocates separate RAM slot for copy <code>a</code></text>' +
+'<text x="188" y="114" text-anchor="middle" font-size="10" fill="#222">&bull; Changing <code>a = 99</code> inside function leaves</text>' +
+'<text x="188" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">  original caller variable x = 10 UNCHANGED</text>' +
+'<text x="188" y="162" text-anchor="middle" font-size="9.5" fill="#444">Safe read-only inputs (e.g., square(x))</text>' +
+'<rect x="392" y="20" width="340" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="562" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">2. Pass-by-Reference (Memory Address)</text>' +
+'<text x="562" y="72" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#111">Caller &amp;x (Addr 2000) &rarr; Pointer/Ref *p</text>' +
+'<text x="562" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Shares exact memory location of caller\'s <code>x</code></text>' +
+'<text x="562" y="114" text-anchor="middle" font-size="10" fill="#222">&bull; Modifying <code>*p = 99</code> directly modifies</text>' +
+'<text x="562" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">  original caller variable x = 99!</text>' +
+'<text x="562" y="162" text-anchor="middle" font-size="9.5" fill="#444">Used for swap(&amp;x, &amp;y) &amp; multiple outputs</text>' +
+'</svg>' +
+'<figcaption>Figure 5.2: Pass-by-Value (Isolated Copy) vs. Pass-by-Reference (Shared Memory Address Alias).</figcaption>' +
+'</figure>' +
+
+'<h2>3. Scope &amp; Lifetime of a Variable + Recursion</h2>' +
+'<ul>' +
+'<li><b>Local Scope:</b> Variables declared inside a function or block <code>{ ... }</code> exist on the <b>Call Stack</b> only while that function is executing and cannot be accessed outside.</li>' +
+'<li><b>Global Scope:</b> Variables declared outside all functions reside in static memory for the entire program lifetime and are visible to every function (use sparingly to avoid unintended side-effects).</li>' +
+'<li><b>Recursion:</b> A technique where a function <b>calls itself directly or indirectly</b> to solve smaller sub-instances of the same problem. Every valid recursive function requires: (1) a terminating <b>Base Case</b> (e.g., <code>if (n == 0) return 1;</code>) and (2) a <b>Recursive Step</b> moving toward the base case (e.g., <code>return n * fact(n - 1);</code>).</li>' +
+'</ul>' +
+
+'<h2>4. Live Interactive Recursion Call-Stack Tracer (Factorial &amp; Fibonacci)</h2>' +
+c('int factorial(int n) {\n' +
+  '  if (n <= 1) return 1;            // Base Case (stops recursion)\n' +
+  '  return n * factorial(n - 1);     // Recursive Step\n' +
+  '}',
+  '<div>' +
+  'Compute Factorial n! (0–10): <input id="rec_n" type="number" value="5" min="0" max="10" oninput="runRec()" style="width:65px;padding:4px"> ' +
+  '<pre id="rec_out" style="margin-top:8px;background:#fff;color:#111"></pre>' +
+  '</div>' +
+  '<script>function runRec(){var n=Math.min(10,Math.max(0,Number(document.getElementById("rec_n").value)));var lines=[],res=1;for(var k=n;k>=1;k--){lines.push("Call: factorial("+k+") -> "+k+" * factorial("+(k-1)+")");res*=k;}lines.push("Base Case: factorial(0) -> returns 1");lines.push("Unwinding Call Stack => Final Result "+n+"! = "+res);document.getElementById("rec_out").textContent=lines.join("\\n");}runRec();<\/script>',
+  'Live Recursive Call-Stack Winding & Unwinding Tracer') +
+
+pc(
+  ['<b>Clean code reuse &amp; encapsulation:</b> Local variables isolate module state, while recursion expresses tree traversals, Factorial, Fibonacci, and Tower of Hanoi in 4–5 lines.',
+   '<b>Pass-by-Reference avoids copying large arrays/structs:</b> Passes a 4/8-byte pointer instead of duplicating megabytes of data.'],
+  ['<b>Stack Overflow crash in Recursion:</b> Missing or unreachable base cases cause infinite recursive calls that exhaust Call Stack memory.',
+   '<b>Higher memory &amp; call overhead:</b> Recursive calls push a new stack frame per call, making iterative loops faster for simple linear counting.']
+)
+);
+
+/* TOPIC 3: FILES — FILE BASICS, CREATING, READING & MODIFYING SEQUENTIAL FILES */
+add('Unit V','3. Files: File Basics, Creating, Reading & Modifying Sequential Files',
+'<h2>1. Why Files Are Needed (Persistent Secondary Storage)</h2>' +
+'<p>Variables and arrays reside in volatile <b>RAM</b>—all student records or bank balances vanish the instant a program terminates. A <b>File</b> is a named collection of related bytes/records stored permanently on non-volatile secondary storage (SSD/HDD), organized hierarchically as: <b>Bit &rarr; Byte (Character) &rarr; Field &rarr; Record &rarr; File</b>.</p>' +
+
+'<h2>2. Sequential File Access: Creating, Reading &amp; Modifying</h2>' +
+'<p>In a <b>Sequential Access File</b>, records are stored and accessed strictly in contiguous linear order from the beginning of the file (<code>BOF</code>) to the End-Of-File marker (<code>EOF</code>), managed via a <b>File Pointer (<code>FILE *fp</code>)</b>:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="215" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="125" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Creating / Writing ("w")</text>' +
+'<text x="125" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fp = fopen("data.txt","w")</text>' +
+'<text x="125" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Creates new file (or wipes</text>' +
+'<text x="125" y="112" text-anchor="middle" font-size="10" fill="#222">  existing file to 0 bytes)</text>' +
+'<text x="125" y="132" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">fprintf(fp, ...); fclose(fp);</text>' +
+'<text x="125" y="162" text-anchor="middle" font-size="9.5" fill="#444">Mode "a" appends at EOF safely</text>' +
+'<rect x="248" y="20" width="215" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="355" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. Reading ("r")</text>' +
+'<text x="355" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fp = fopen("data.txt","r")</text>' +
+'<text x="355" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Opens existing file (returns</text>' +
+'<text x="355" y="112" text-anchor="middle" font-size="10" fill="#c0392b">  NULL if file missing)</text>' +
+'<text x="355" y="132" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">while(fscanf(...) != EOF)</text>' +
+'<text x="355" y="162" text-anchor="middle" font-size="9.5" fill="#444">Reads sequentially until EOF</text>' +
+'<rect x="478" y="20" width="254" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="605" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. Modifying Sequential Files</text>' +
+'<text x="605" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">Master-Transaction Temp Copy:</text>' +
+'<text x="605" y="94" text-anchor="middle" font-size="9.5" fill="#222">1. Open Old File ("r") &amp; Temp ("w")</text>' +
+'<text x="605" y="112" text-anchor="middle" font-size="9.5" fill="#222">2. Copy unchanged records; write</text>' +
+'<text x="605" y="128" text-anchor="middle" font-size="9.5" fill="#222">   updated/skip deleted records</text>' +
+'<text x="605" y="148" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">3. Close both &rarr; remove(old)</text>' +
+'<text x="605" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">   &rarr; rename("temp.txt", old)</text>' +
+'</svg>' +
+'<figcaption>Figure 5.3: Sequential File Operations — Creating ("w"), Reading ("r" to EOF), and Modifying via Temporary File Replacement.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Standard File Opening Modes &amp; Core Functions</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Mode</th><th>Meaning</th><th>If File Exists</th><th>If File Does Not Exist</th></tr>' +
+'<tr><td><code>"r"</code></td><td>Read Only</td><td>Opens at beginning (<code>BOF</code>)</td><td>Fails and returns <code>NULL</code></td></tr>' +
+'<tr><td><code>"w"</code></td><td>Write Only</td><td><b>Truncates (erases) all old contents</b></td><td>Creates a brand-new empty file</td></tr>' +
+'<tr><td><code>"a"</code></td><td>Append Only</td><td>Preserves data; writes at <code>EOF</code></td><td>Creates a brand-new empty file</td></tr>' +
+'<tr><td><code>"r+"</code> / <code>"w+"</code></td><td>Read + Write</td><td><code>"r+"</code> keeps data; <code>"w+"</code> erases data</td><td><code>"r+"</code> returns <code>NULL</code>; <code>"w+"</code> creates file</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Simple linear storage &amp; batch processing:</b> Sequential files require zero index overhead and are ideal for payroll batch runs, log files, and CSV exports where every record is processed in order.',
+   '<b>Universal portability:</b> Plain-text sequential files can be inspected and shared across Windows, Linux, and macOS.'],
+  ['<b>Slow <code>O(N)</code> random record lookup:</b> Finding the 50,000th customer requires reading through the first 49,999 records sequentially.',
+   '<b>Costly in-place record modification:</b> Inserting or changing variable-length records mid-file requires rewriting the entire file into a temporary copy and renaming it.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit V (DFDs, Modules & Files)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Recursion Tracer, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

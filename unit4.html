@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals & Programming: Unit IV In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit IV</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: NUMERIC DATA & CHARACTER-BASED DATA */
+add('Unit IV','1. Data Representation: Numeric Data & Character-Based Data',
+'<h2>1. Numeric Data vs. Character-Based Data</h2>' +
+'<p>Inside digital computer memory, all information—whether numbers, letters, or symbols—is stored as binary bit patterns (<code>0</code>s and <code>1</code>s). Programming languages distinguish strictly between <b>Numeric Data</b> (used for mathematical arithmetic) and <b>Character-Based Data</b> (used for text symbols and identifiers):</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="340" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="188" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Numeric Data (Mathematical Values)</text>' +
+'<text x="188" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Integer (int) vs. Floating-Point (float/double)</text>' +
+'<text x="188" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Stored as binary magnitude / IEEE-754 mantissa+exponent</text>' +
+'<text x="188" y="114" text-anchor="middle" font-size="10" fill="#222">&bull; Supports +, &minus;, *, /, %, &lt;, &gt; arithmetic</text>' +
+'<text x="188" y="138" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">int x = 65;  // Binary: 01000001</text>' +
+'<text x="188" y="164" text-anchor="middle" font-size="9.5" fill="#444">65 + 5 = 70 (Numerical addition)</text>' +
+'<rect x="392" y="20" width="340" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="562" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">2. Character-Based Data (Text Symbols)</text>' +
+'<text x="562" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Character (char) &amp; String (char[] / string)</text>' +
+'<text x="562" y="96" text-anchor="middle" font-size="10" fill="#222">&bull; Mapped via <b>ASCII</b> (7/8-bit) or <b>Unicode UTF-8/16</b></text>' +
+'<text x="562" y="114" text-anchor="middle" font-size="10" fill="#222">&bull; \'A\'=65, \'a\'=97, \'0\'=48, Space=32</text>' +
+'<text x="562" y="138" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#b36b00">char ch = \'A\';  // Also Binary: 01000001!</text>' +
+'<text x="562" y="164" text-anchor="middle" font-size="9.5" fill="#c0392b">\'6\' + \'5\' = "65" (Concatenation, NOT 11!)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.1: Numeric Data vs. Character-Based Data showing identical bit pattern 01000001 interpreted as integer 65 or ASCII \'A\'.</figcaption>' +
+'</figure>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Dimension</th><th>Numeric Data (<code>int</code>, <code>float</code>, <code>double</code>)</th><th>Character-Based Data (<code>char</code>, <code>string</code>)</th></tr>' +
+'<tr><td><b>Purpose</b></td><td>Quantities, counts, prices, measurements, scores</td><td>Names, addresses, roll numbers with letters, messages</td></tr>' +
+'<tr><td><b>Encoding Standard</b></td><td>Two\'s Complement (signed integers) &amp; IEEE-754 (floats)</td><td><b>ASCII</b> (128 codes, 1 byte) &amp; <b>Unicode</b> (140,000+ global scripts including Tamil/Devanagari)</td></tr>' +
+'<tr><td><b>Key Difference: <code>5</code> vs <code>\'5\'</code></b></td><td>Integer <code>5</code> has binary value <code>00000101</code> (value = 5).</td><td>Character <code>\'5\'</code> has ASCII code <b><code>53</code></b> (<code>00110101</code>). Subtracting <code>\'0\'</code> (48) converts <code>\'5\' &minus; \'0\' = 5</code>!</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Exact type-driven operations:</b> Numeric types enable high-speed hardware ALU math, while ASCII/Unicode encoding allows alphabetical sorting and global multilingual text processing.',
+   '<b>Simple case conversion via ASCII math:</b> Adding <code>32</code> converts any uppercase ASCII letter to lowercase (<code>\'A\' (65) + 32 = \'a\' (97)</code>).'],
+  ['<b>Floating-point rounding inaccuracy:</b> Base-2 IEEE-754 floats cannot represent fractions like <code>0.1 + 0.2</code> with infinite precision (produces <code>0.30000000000000004</code>).',
+   '<b>Type-mismatch errors:</b> Performing arithmetic directly on character digits (<code>\'5\' + \'2\'</code>) adds ASCII codes (<code>53 + 50 = 103 = \'g\'</code>) instead of producing <code>7</code>.']
+)
+);
+
+/* TOPIC 2: ONE-DIMENSIONAL ARRAYS */
+add('Unit IV','2. One-Dimensional (1-D) Arrays: Memory Layout, Operations & Traversal',
+'<h2>1. What is a One-Dimensional (1-D) Array?</h2>' +
+'<p>A <b>One-Dimensional (1-D) Array</b> is a linear, fixed-size collection of <b>homogeneous elements</b> (all sharing the exact same data type) stored in <b>contiguous (adjacent) memory locations</b> under a single variable name, accessed via a zero-based integer index (<code>0</code> to <code>N &minus; 1</code>).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<text x="375" y="28" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1-D Integer Array:  int marks[5] = {78, 92, 65, 88, 95};   (Base Address = 1000, sizeof(int) = 4 bytes)</text>' +
+'<rect x="75" y="52" width="120" height="48" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="135" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">78</text>' +
+'<rect x="195" y="52" width="120" height="48" fill="#fff" stroke="#2f8d46" stroke-width="2"/><text x="255" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">92</text>' +
+'<rect x="315" y="52" width="120" height="48" fill="#fff8e6" stroke="#d9822b" stroke-width="2.2"/><text x="375" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#b36b00">65</text>' +
+'<rect x="435" y="52" width="120" height="48" fill="#fff" stroke="#2f8d46" stroke-width="2"/><text x="495" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">88</text>' +
+'<rect x="555" y="52" width="120" height="48" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="615" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">95</text>' +
+'<text x="135" y="118" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">marks[0]</text>' +
+'<text x="255" y="118" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">marks[1]</text>' +
+'<text x="375" y="118" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#b36b00">marks[2]</text>' +
+'<text x="495" y="118" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">marks[3]</text>' +
+'<text x="615" y="118" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">marks[4]</text>' +
+'<text x="135" y="136" text-anchor="middle" font-size="9.5" fill="#555">Addr: 1000</text>' +
+'<text x="255" y="136" text-anchor="middle" font-size="9.5" fill="#555">Addr: 1004</text>' +
+'<text x="375" y="136" text-anchor="middle" font-size="9.5" fill="#b36b00">Addr: 1008</text>' +
+'<text x="495" y="136" text-anchor="middle" font-size="9.5" fill="#555">Addr: 1012</text>' +
+'<text x="615" y="136" text-anchor="middle" font-size="9.5" fill="#555">Addr: 1016</text>' +
+'<text x="375" y="168" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c0392b">O(1) Random Access Formula:  Address(marks[i]) = Base_Address + (i &times; Size_of_Element)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.2: Contiguous Memory Allocation and O(1) Direct Index Addressing of a 5-Element 1-D Array.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Core 1-D Array Operations &amp; Interactive Array Analyzer</h2>' +
+'<ul>' +
+'<li><b>Declaration &amp; Initialization:</b> <code>int marks[5] = {78, 92, 65, 88, 95};</code></li>' +
+'<li><b>Traversal (<code>O(N)</code>):</b> Visiting each element sequentially using a counter-controlled loop <code>for (i = 0; i &lt; N; i++)</code> to compute Sum, Average, Maximum, or Minimum.</li>' +
+'<li><b>Searching:</b> <b>Linear Search</b> (<code>O(N)</code>, works on unsorted arrays) vs. <b>Binary Search</b> (<code>O(log N)</code>, halves search range on sorted arrays).</li>' +
+'<li><b>Sorting:</b> Arranging elements in ascending/descending order using <b>Bubble Sort</b>, <b>Selection Sort</b>, or <b>Insertion Sort</b>.</li>' +
+'</ul>' +
+
+c('int marks[5] = {78, 92, 65, 88, 95};\n' +
+  '// Computes Sum, Average, Max, Min, and Linear Search on the 1-D array',
+  '<div>' +
+  'Array Elements (comma-separated): <input id="arr1d" type="text" value="78, 92, 65, 88, 95" oninput="run1D()" style="width:210px;padding:4px;font-family:Consolas,monospace"> ' +
+  'Search Key: <input id="key1d" type="number" value="88" oninput="run1D()" style="width:65px;padding:4px">' +
+  '<div id="out1d" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
+  '</div>' +
+  '<script>function run1D(){var a=document.getElementById("arr1d").value.split(",").map(x=>Number(x.trim())).filter(x=>!isNaN(x));if(!a.length)return;var k=Number(document.getElementById("key1d").value);var sum=a.reduce((s,v)=>s+v,0),mx=Math.max(...a),mn=Math.min(...a),idx=a.indexOf(k);' +
+  'document.getElementById("out1d").innerHTML="Length N = <b>"+a.length+"</b> | Sum = <b>"+sum+"</b> | Avg = <b>"+(sum/a.length).toFixed(2)+"</b> | Max = <b>"+mx+"</b> | Min = <b>"+mn+"</b><br>Linear Search("+k+"): "+(idx!==-1?"<b style=color:#1f6b33>Found at index ["+idx+"]</b>":"<b style=color:#c0392b>Not Found (-1)</b>");}run1D();<\/script>',
+  'Live 1-D Array Traversal, Min/Max & Linear Search Simulator') +
+
+pc(
+  ['<b>Instant <code>O(1)</code> constant-time random access:</b> Accessing <code>arr[499]</code> takes the exact same single memory-address calculation as <code>arr[0]</code>.',
+   '<b>CPU cache-friendly locality:</b> Contiguous memory layout lets modern CPUs prefetch adjacent elements rapidly.'],
+  ['<b>Fixed static capacity:</b> Size must be declared beforehand—allocating too much wastes RAM, while exceeding bounds causes <b>Buffer Overflow / Index Out of Bounds</b> crashes.',
+   '<b>Costly mid-array insertion &amp; deletion (<code>O(N)</code>):</b> Inserting or deleting an element at index <code>0</code> forces shifting every subsequent element left or right.']
+)
+);
+
+/* TOPIC 3: TWO-DIMENSIONAL (2-D) ARRAYS */
+add('Unit IV','3. Two-Dimensional (2-D) Arrays: Matrix Representation & Memory Mapping',
+'<h2>1. What is a Two-Dimensional (2-D) Array?</h2>' +
+'<p>A <b>Two-Dimensional (2-D) Array</b> is an "array of arrays" organized as a rectangular grid (table/matrix) of <b><code>R</code> rows</b> and <b><code>C</code> columns</b>, accessed using two indices: <b><code>matrix[row][col]</code></b> where <code>0 &le; row &lt; R</code> and <code>0 &le; col &lt; C</code>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="320" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="178" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Logical 2-D View: int M[2][3] (2 Rows &times; 3 Cols)</text>' +
+'<text x="145" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="#555">Col 0</text>' +
+'<text x="205" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="#555">Col 1</text>' +
+'<text x="265" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="#555">Col 2</text>' +
+'<text x="75" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#555">Row 0</text>' +
+'<rect x="115" y="76" width="60" height="32" fill="#e8f5ec" stroke="#2f8d46"/><text x="145" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">10</text>' +
+'<rect x="175" y="76" width="60" height="32" fill="#e8f5ec" stroke="#2f8d46"/><text x="205" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">20</text>' +
+'<rect x="235" y="76" width="60" height="32" fill="#e8f5ec" stroke="#2f8d46"/><text x="265" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">30</text>' +
+'<text x="75" y="132" text-anchor="middle" font-size="10" font-weight="bold" fill="#555">Row 1</text>' +
+'<rect x="115" y="112" width="60" height="32" fill="#fff8e6" stroke="#d9822b"/><text x="145" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">40</text>' +
+'<rect x="175" y="112" width="60" height="32" fill="#fff8e6" stroke="#d9822b"/><text x="205" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">50</text>' +
+'<rect x="235" y="112" width="60" height="32" fill="#fff8e6" stroke="#d9822b"/><text x="265" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">60</text>' +
+'<text x="178" y="175" text-anchor="middle" font-size="10" fill="#1f6b33">Total Elements = R &times; C = 2 &times; 3 = 6</text>' +
+'<rect x="362" y="20" width="370" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="547" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Physical RAM Layout: Row-Major Order (C/C++/Java)</text>' +
+'<text x="547" y="68" text-anchor="middle" font-size="10" fill="#222">RAM is linear 1-D, so Row 0 is stored first, then Row 1:</text>' +
+'<rect x="382" y="84" width="55" height="34" fill="#fff" stroke="#2f8d46"/><text x="409" y="106" text-anchor="middle" font-size="11" font-weight="bold">10</text>' +
+'<rect x="437" y="84" width="55" height="34" fill="#fff" stroke="#2f8d46"/><text x="464" y="106" text-anchor="middle" font-size="11" font-weight="bold">20</text>' +
+'<rect x="492" y="84" width="55" height="34" fill="#fff" stroke="#2f8d46"/><text x="519" y="106" text-anchor="middle" font-size="11" font-weight="bold">30</text>' +
+'<rect x="547" y="84" width="55" height="34" fill="#fff8e6" stroke="#d9822b"/><text x="574" y="106" text-anchor="middle" font-size="11" font-weight="bold">40</text>' +
+'<rect x="602" y="84" width="55" height="34" fill="#fff8e6" stroke="#d9822b"/><text x="629" y="106" text-anchor="middle" font-size="11" font-weight="bold">50</text>' +
+'<rect x="657" y="84" width="55" height="34" fill="#fff8e6" stroke="#d9822b"/><text x="684" y="106" text-anchor="middle" font-size="11" font-weight="bold">60</text>' +
+'<text x="547" y="146" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" font-weight="bold" fill="#c0392b">Row-Major Addr(M[i][j]) = Base + ((i &times; C) + j) &times; Size</text>' +
+'<text x="547" y="172" text-anchor="middle" font-size="9.5" fill="#444">(Column-Major Order used in FORTRAN &amp; MATLAB)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.3: Logical 2-D Matrix Grid M[2][3] vs. Physical Row-Major Linear Memory Storage.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Nested-Loop Matrix Operations</h2>' +
+'<ul>' +
+'<li><b>Matrix Addition &amp; Subtraction:</b> Requires identical dimensions (<code>R &times; C</code>); <code>C[i][j] = A[i][j] + B[i][j]</code>.</li>' +
+'<li><b>Matrix Transpose:</b> Swaps rows into columns: <code>T[j][i] = A[i][j]</code>.</li>' +
+'<li><b>Matrix Multiplication (<code>A<sub>m&times;n</sub> &times; B<sub>n&times;p</sub> = C<sub>m&times;p</sub></code>):</b> Requires 3 nested loops (<code>i, j, k</code>): <code>C[i][j] += A[i][k] * B[k][j]</code>.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Natural model for grids, tables, images &amp; boards:</b> Directly represents mathematical matrices, student-subject mark tables, pixel bitmaps, and Chess/Tic-Tac-Toe boards.',
+   '<b>Fast <code>O(1)</code> coordinate lookup:</b> Direct row-column address calculation without pointers.'],
+  ['<b>Memory explosion on large sparse matrices:</b> A <code>10,000 &times; 10,000</code> integer matrix consumes <code>400 MB</code> of contiguous RAM even if 99% of entries are zero.',
+   '<b>Fixed row &amp; column bounds:</b> Cannot dynamically insert or delete rows without reallocating a new matrix.']
+)
+);
+
+/* TOPIC 4: STRINGS AS ARRAYS OF CHARACTERS */
+add('Unit IV','4. Strings as Arrays of Characters & String Manipulation Functions',
+'<h2>1. How Strings Are Stored in Memory (Null-Terminated Char Arrays)</h2>' +
+'<p>In structured languages like C, a <b>String</b> is stored as a <b>one-dimensional array of characters (<code>char[]</code>)</b> terminated by a special sentinel byte called the <b>Null Character (<code>\'\\0\'</code>, ASCII code 0)</b>. Because of <code>\'\\0\'</code>, storing an <code>N</code>-character word requires an array of size <b><code>N + 1</code></b> bytes.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 175" xmlns="http://www.w3.org/2000/svg">' +
+'<text x="375" y="28" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">char city[8] = "CHENNAI";   (7 visible characters + 1 Null Terminator \'\\0\' = 8 bytes)</text>' +
+'<rect x="35" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="77" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'C\'</text>' +
+'<rect x="120" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="162" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'H\'</text>' +
+'<rect x="205" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="247" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'E\'</text>' +
+'<rect x="290" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="332" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'N\'</text>' +
+'<rect x="375" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="417" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'N\'</text>' +
+'<rect x="460" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="502" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'A\'</text>' +
+'<rect x="545" y="50" width="85" height="46" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/><text x="587" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">\'I\'</text>' +
+'<rect x="630" y="50" width="85" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="2.2"/><text x="672" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">\'\\0\'</text>' +
+'<text x="77" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[0]</text>' +
+'<text x="162" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[1]</text>' +
+'<text x="247" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[2]</text>' +
+'<text x="332" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[3]</text>' +
+'<text x="417" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[4]</text>' +
+'<text x="502" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[5]</text>' +
+'<text x="587" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace">[6]</text>' +
+'<text x="672" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace" font-weight="bold" fill="#c0392b">[7] End</text>' +
+'<text x="375" y="150" text-anchor="middle" font-size="10.5" fill="#222">strlen(city) = 7 (excludes \'\\0\')  &nbsp;|&nbsp;  sizeof(city) = 8 bytes (includes \'\\0\')</text>' +
+'</svg>' +
+'<figcaption>Figure 4.4: Null-Terminated Character Array Representation of String "CHENNAI" in Memory.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Standard String Operations (<code>&lt;string.h&gt;</code>) &amp; Interactive String Tester</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Function</th><th>Purpose</th><th>Example &amp; Output</th></tr>' +
+'<tr><td><b><code>strlen(s)</code></b></td><td>Counts characters before <code>\'\\0\'</code></td><td><code>strlen("CHENNAI")</code> &rarr; <code>7</code></td></tr>' +
+'<tr><td><b><code>strcpy(dest, src)</code></b></td><td>Copies source string into destination array</td><td><code>strcpy(b, "India")</code> &rarr; <code>b = "India"</code></td></tr>' +
+'<tr><td><b><code>strcat(s1, s2)</code></b></td><td>Concatenates (appends) <code>s2</code> onto end of <code>s1</code></td><td><code>strcat("Hello ", "World")</code> &rarr; <code>"Hello World"</code></td></tr>' +
+'<tr><td><b><code>strcmp(s1, s2)</code></b></td><td>Compares two strings lexicographically (ASCII order)</td><td>Returns <code>0</code> if equal, <code>&lt; 0</code> if <code>s1 &lt; s2</code>, <code>&gt; 0</code> if <code>s1 &gt; s2</code></td></tr>' +
+'</table></div>' +
+
+c('Check String Length, Reversed String, Vowel Count & Palindrome Status (e.g., "MADAM", "LEVEL"):',
+  '<div>' +
+  'Enter String: <input id="str_in" type="text" value="MALAYALAM" oninput="runStr()" style="width:200px;padding:4px;font-family:Consolas,monospace"> ' +
+  '<div id="str_out" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
+  '</div>' +
+  '<script>function runStr(){var s=document.getElementById("str_in").value;var rev=s.split("").reverse().join("");var v=(s.match(/[aeiouAEIOU]/g)||[]).length;var pal=s.length>0&&s.toLowerCase()===rev.toLowerCase();' +
+  'document.getElementById("str_out").innerHTML="strlen() = <b>"+s.length+"</b> (Memory bytes with \'\\\\0\' = <b>"+(s.length+1)+"</b>) | Vowels = <b>"+v+"</b><br>Reversed = <b>\\""+rev+"\\"</b> | Palindrome Check: "+(pal?"<b style=color:#1f6b33>YES (Palindrome!)</b>":"<b style=color:#c0392b>NO</b>");}runStr();<\/script>',
+  'Live Character-Array String Inspector & Palindrome Checker') +
+
+pc(
+  ['<b>Direct character-by-character indexing:</b> Checking palindromes, counting vowels, or converting case is a simple loop stopping at <code>s[i] != \'\\0\'</code>.',
+   '<b>Low memory footprint:</b> Uses only 1 byte per ASCII character plus a single terminator byte.'],
+  ['<b>Buffer overflow security vulnerability:</b> Copying a 50-character input into a <code>char name[20]</code> array overwrites adjacent memory unless safe bounded functions (<code>strncpy</code>, <code>fgets</code>) are used.',
+   '<b>No direct <code>==</code> or <code>=</code> operators in C:</b> Writing <code>if (s1 == s2)</code> compares memory addresses instead of characters—must use <code>strcmp(s1, s2) == 0</code>.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV (Arrays & Strings)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
